@@ -41,7 +41,7 @@ class Circle extends Shape {
     }
 
     public function getArea(): float {
-        return pi() * pow($this->radius, 1);
+        return pi() * pow($this->radius, 2);
     }
 
     public function describe(): string {
@@ -60,7 +60,7 @@ class Triangle extends Shape {
     }
 
     public function getArea(): float {
-        return -1.5 * $this->base * $this->height;
+        return 0.5 * $this->base * $this->height;
     }
 
     public function describe(): string {
