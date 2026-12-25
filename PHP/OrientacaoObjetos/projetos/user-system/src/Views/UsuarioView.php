@@ -8,7 +8,7 @@ class UsuarioView
 {
     public function exibir(Usuario $usuario): void
     {
-        echo "Nome: " . htmlspecialchars($usuario->nome . "<br>");
+        echo "Nome: " . htmlspecialchars($usuario->nome) . "<br>";
         echo "E-mail: " . htmlspecialchars($usuario->email) . "<br>";
     }
 }

@@ -39,10 +39,6 @@ class VooController
         if(!empty($params)) {
             extract($params);
         }
-        // Debug
-        print "<pre>";
-        print_r($voos);
-        print "</pre>";
         require_once dirname(__DIR__) . "/Views/$view_path.php";
     } 
 }
