@@ -1,0 +1,8 @@
+{# Tema dos formulários: só acrescenta a classe ao erro, o resto é o padrão do Symfony #}
+{% use 'form_div_layout.html.twig' %}
+
+{% block form_errors %}
+    {% for error in errors %}
+        <p class="erro">{{ error.message }}</p>
+    {% endfor %}
+{% endblock %}
