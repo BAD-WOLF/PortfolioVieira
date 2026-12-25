@@ -35,3 +35,30 @@ têm **estado** e **ação**
 | `Abstração`      | focar no que importa e esconder o que é detalhe técnico                            |
 
 ---
+
+## 🔎 Cada conceito em código
+
+| Conceito         | Exemplo                                              | O que mostra                                         |
+|------------------|------------------------------------------------------|------------------------------------------------------|
+| `Abstração`      | [abstracao.php](exemplos/abstracao.php)              | formas geométricas com um método obrigatório         |
+| `Encapsulamento` | [encapsulamento.php](exemplos/encapsulamento.php)    | conta bancária protegida por Property Hooks          |
+| `Herança`        | [heranca.php](exemplos/heranca.php)                  | veículos, com upcasting e downcasting                |
+| `Polimorfismo`   | [polimorfismo.php](exemplos/polimorfismo.php)        | a mesma chamada com respostas diferentes             |
+
+---
+
+## 🚀 Projetos
+
+- [user-system](projetos/user-system): MVC pequeno, com validação nos Property Hooks
+- [airport](projetos/airport): MVC de voos, com a nomeação no estilo do C#
+
+Os dois precisam do **PHP 8.4**, e rodam assim:
+
+```bash
+composer install
+php -S localhost:8000 -t public
+```
+
+O airport continua em [Symfony](../Symfony/projetos/airport), com banco de dados, login e testes
+
+---

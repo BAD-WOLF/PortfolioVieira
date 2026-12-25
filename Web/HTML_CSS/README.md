@@ -39,7 +39,7 @@ selector {
 | `element`       | Seleciona pelo nome da tag      |
 | `.classe`       | Seleciona pelo atributo class   |
 | `#id`           | Seleciona pelo atributo id      |
-| `element element`| Seleciona descendentes diretos |
+| `element element`| Seleciona todos os descendentes |
 | `element > element` | Seleciona filhos diretos    |
 
 ---
@@ -50,5 +50,17 @@ selector {
 - Organização do CSS por **componentes ou seções**
 - Utilização de **comentários claros**
 - Separação de responsabilidades: **HTML = estrutura / CSS = estilo**
+
+---
+
+## Na prática
+
+O exemplo desta pasta é o meu próprio site, que entra aqui como submódulo: [bad-wolf.github.io](https://github.com/BAD-WOLF/bad-wolf.github.io), no ar em https://bad-wolf.github.io
+
+Para baixar junto com o repositório:
+
+```bash
+git submodule update --init
+```
 
 ---
