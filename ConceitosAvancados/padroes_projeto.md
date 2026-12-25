@@ -58,3 +58,14 @@ Embora sejam ferramentas poderosas, padrões não devem ser aplicados indiscrimi
 
 ---
 
+### **Na prática**
+
+Três dos padrões daqui, um de cada categoria, em arquivos que rodam sozinhos com `php arquivo.php`:
+
+| Categoria      | Padrão                                         | Problema do exemplo                                      |
+|----------------|------------------------------------------------|----------------------------------------------------------|
+| Criacional     | [Factory Method](exemplos/factory_method.php)  | avisar o passageiro sem conhecer cada canal              |
+| Estrutural     | [Adapter](exemplos/adapter.php)                | usar um serviço de fora que responde em outro formato    |
+| Comportamental | [Observer](exemplos/observer.php)              | avisar painel e passageiros quando o portão muda         |
+
+---
