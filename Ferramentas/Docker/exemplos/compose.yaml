@@ -1,0 +1,32 @@
+# Airport Project + MySQL com o banco do aeroporto
+# Subir: docker compose up -d --build --wait
+
+services:
+  app:
+    build:
+      context: ../../../PHP/OrientacaoObjetos/projetos/airport
+      dockerfile: ../../../../Ferramentas/Docker/exemplos/Dockerfile
+    ports:
+      - "8080:80"
+    depends_on:
+      banco:
+        condition: service_healthy
+
+  banco:
+    image: mysql:8.4
+    environment:
+      # Senha só para estudo local, em produção ela vem de fora do arquivo
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-estudo}
+    volumes:
+      - dados:/var/lib/mysql
+      # O que está nesta pasta roda uma vez, quando o volume ainda está vazio
+      - ../../../BancoDados/MySQL/exemplos/consultas_basicas.sql:/docker-entrypoint-initdb.d/01-aeroporto.sql:ro
+    healthcheck:
+      # Por TCP: durante a carga inicial o MySQL só atende pelo socket
+      test: ["CMD-SHELL", "mysql -h127.0.0.1 -uroot -p\"$$MYSQL_ROOT_PASSWORD\" -e 'SELECT 1' aeroporto_estudo"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  dados:
