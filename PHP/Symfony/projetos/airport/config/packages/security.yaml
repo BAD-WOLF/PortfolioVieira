@@ -1,0 +1,38 @@
+security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: auto
+
+    providers:
+        usuarios:
+            entity:
+                class: App\Entity\Usuario
+                property: email
+
+    firewalls:
+        dev:
+            pattern: ^/(_profiler|_wdt|css)/
+            security: false
+        main:
+            lazy: true
+            provider: usuarios
+            form_login:
+                login_path: login
+                check_path: login
+                enable_csrf: true
+                default_target_path: voo_lista
+            logout:
+                path: logout
+                target: voo_lista
+
+    role_hierarchy:
+        ROLE_ADMIN: ROLE_USER
+
+when@test:
+    security:
+        password_hashers:
+            # Hash fraco de propósito: deixa os testes rápidos, e só vale neles
+            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+                algorithm: auto
+                cost: 4
+                time_cost: 3
+                memory_cost: 10

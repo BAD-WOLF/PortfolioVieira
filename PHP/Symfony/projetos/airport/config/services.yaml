@@ -1,0 +1,17 @@
+services:
+    _defaults:
+        autowire: true      # entrega as dependências pelo tipo do construtor
+        autoconfigure: true # registra comandos, voters etc. sozinho
+
+    App\:
+        resource: ../src/
+        exclude:
+            - ../src/Entity/
+            - ../src/Enum/
+            - ../src/Kernel.php
+
+when@test:
+    services:
+        # Sem isto cada consulta e evento aparece no meio do resultado dos testes
+        logger:
+            class: Psr\Log\NullLogger

@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block titulo %}{{ titulo }}{% endblock %}
+
+{% block conteudo %}
+    <h1>{{ titulo }}</h1>
+    {{ form_start(form, {attr: {class: 'formulario'}}) }}
+        {{ form_widget(form) }}
+        <button>Salvar</button>
+    {{ form_end(form) }}
+{% endblock %}

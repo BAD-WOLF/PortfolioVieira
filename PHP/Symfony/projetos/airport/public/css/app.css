@@ -1,0 +1,71 @@
+:root {
+    color-scheme: light dark;
+    --fundo: light-dark(#f6f7f9, #14171c);
+    --caixa: light-dark(#ffffff, #1d2128);
+    --texto: light-dark(#1b2330, #e8ebf0);
+    --linha: light-dark(#d9dee6, #343b46);
+    --destaque: light-dark(#0b5cad, #7db8f5);
+    --perigo: light-dark(#b3261e, #ff9c94);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    font: 1rem/1.5 system-ui, sans-serif;
+}
+
+a { color: var(--destaque); }
+
+.topo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem 1.5rem;
+    padding: 1rem 1.5rem;
+    background: var(--caixa);
+    border-bottom: 1px solid var(--linha);
+}
+
+.topo nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+.marca { font-weight: 700; text-decoration: none; }
+
+main { max-width: 60rem; margin: 0 auto; padding: 1.5rem; }
+
+.rolagem { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--caixa); }
+th, td { padding: .75rem; border-bottom: 1px solid var(--linha); text-align: left; white-space: nowrap; }
+
+input, select, button {
+    padding: .5rem .75rem;
+    border: 1px solid var(--linha);
+    border-radius: .375rem;
+    background: var(--caixa);
+    color: inherit;
+    font: inherit;
+}
+
+button { border-color: var(--destaque); color: var(--destaque); cursor: pointer; }
+button.perigo { border-color: var(--perigo); color: var(--perigo); }
+
+.busca { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1rem; }
+.formulario { max-width: 26rem; }
+.formulario label { display: block; font-weight: 600; }
+.formulario input, .formulario select { width: 100%; }
+.formulario div { margin-bottom: 1rem; }
+.formulario > div > div { margin-bottom: 1rem; }
+
+dl { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.5rem; }
+dt { font-weight: 600; }
+dd { margin: 0; }
+.acoes { display: flex; align-items: center; gap: 1rem; }
+
+.aviso { padding: .75rem 1rem; border-left: 4px solid var(--destaque); background: var(--caixa); }
+.erro { margin: .25rem 0; color: var(--perigo); }
+.situacao { font-weight: 600; }
+.situacao-embarcando { color: var(--destaque); }
+.situacao-cancelado { color: var(--perigo); }
+.paginas { display: flex; gap: .75rem; margin-top: 1rem; }
+.paginas [aria-current] { font-weight: 700; text-decoration: none; }
