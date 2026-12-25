@@ -1,0 +1,103 @@
+name: CI
+
+on:
+  push:
+    branches: [master, develop, 'feature/**', 'release/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  php:
+    name: PHP (exemplos)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite
+          coverage: none
+      - name: Sintaxe de todos os arquivos
+        run: find PHP ConceitosAvancados BancoDados -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Exemplos que rodam sozinhos
+        run: |
+          for arquivo in ConceitosAvancados/exemplos/*.php \
+                         PHP/Fundamentos/exemplos/functions/functions.php \
+                         PHP/OrientacaoObjetos/exemplos/{encapsulamento,heranca,polimorfismo}.php; do
+            echo "::group::$arquivo"
+            php "$arquivo"
+            echo "::endgroup::"
+          done
+      - name: Entidades com Doctrine
+        working-directory: BancoDados/Doctrine/exemplos
+        run: |
+          composer install --no-interaction --no-progress
+          php entidade_relacionamento.php
+
+  symfony:
+    name: Airport em Symfony
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: PHP/Symfony/projetos/airport
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite
+          coverage: none
+      - run: composer validate --strict --no-check-publish
+      - run: composer install --no-interaction --no-progress
+      - name: Configuração e templates
+        run: |
+          php bin/console lint:container
+          php bin/console lint:twig templates
+          php bin/console lint:yaml config
+      - name: Migrations iguais às entidades
+        run: |
+          php bin/console doctrine:migrations:migrate --no-interaction
+          php bin/console doctrine:schema:validate
+      - run: php vendor/bin/phpunit
+
+  linguagens:
+    name: C e Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y valgrind
+      - name: Ponteiros
+        run: |
+          gcc -std=c17 -Wall -Wextra -Werror -g Linguagens/C_C++/exemplos/ponteiros.c -o /tmp/ponteiros
+          valgrind --leak-check=full --error-exitcode=1 /tmp/ponteiros
+      - name: Lista encadeada
+        run: make -C Linguagens/C_C++/projetos/lista_encadeada memoria
+      - name: Python
+        run: |
+          python3 Linguagens/Python/exemplos/listas_dicionarios.py
+          cd Linguagens/Python/projetos && python3 -m unittest -v test_calculadora_oop.py
+
+  docker:
+    name: Docker e MySQL
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Ferramentas/Docker/exemplos
+    steps:
+      - uses: actions/checkout@v4
+      - name: Subir aplicação e banco
+        run: docker compose up -d --build --wait --wait-timeout 180
+      - name: Aplicação responde
+        run: curl -fsS http://localhost:8080 | grep 'Lista de Voos'
+      - name: Banco do aeroporto carregado
+        run: |
+          docker compose exec -T banco mysql -uroot -pestudo aeroporto_estudo -Ne 'SELECT COUNT(*) FROM reserva' | grep -x 4
+      - name: Logs se algo falhar
+        if: failure()
+        run: docker compose logs

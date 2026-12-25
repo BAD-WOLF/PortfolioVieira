@@ -1,0 +1,5 @@
+# Com este nome o Docker usa o arquivo junto do Dockerfile, e não o da pasta do projeto
+.git
+.idea
+.env*
+vendor

@@ -75,8 +75,9 @@ echo "Valor após passagem por referência: $refValue" . PHP_EOL;
 // È quando uma função chama a si mesma dentro de sua própria definição.
 // Um caso comum de uso é o cálculo do fatorial de um número.
 function factorial($number) {
-    // Caso base: quando o número for 1, retorna 1.
-    if ($number === 1) {
+    // Caso base: quando o número for 1 ou menor, retorna 1 (o fatorial de 0 também é 1).
+    // Com "=== 1" a chamada factorial(0) nunca parava e estourava a pilha
+    if ($number <= 1) {
         return 1;
     }
 

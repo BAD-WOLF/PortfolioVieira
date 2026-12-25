@@ -45,5 +45,14 @@ Para garantir testes eficazes, siga estas diretrizes:
 2. **Crie cenários de teste relevantes:** Considere os casos de uso mais prováveis e os limites do sistema.  
 3. **Automatize sempre que possível:** Reduza o tempo e o esforço associados a testes repetitivos.
 
-Adicionalmente, para uma compreensão mais detalhada dos termos utilizados no contexto de testes
+---
 
+### **Na prática**
+
+- [Testes no Symfony com PHPUnit](../PHP/Symfony/Desenvolvimento/teste_unidade_funcional.md), a explicação
+- [Airport em Symfony](../PHP/Symfony/projetos/airport/tests), testes de unidade e funcionais
+- [Calculadora em Python](../Linguagens/Python/projetos/test_calculadora_oop.py), testes com `unittest`
+
+Todos rodam sozinhos a cada push, no [GitHub Actions](../.github/workflows/ci.yml)
+
+---

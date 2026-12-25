@@ -1,0 +1,4 @@
+# As rotas ficam em atributos, junto do método que responde por elas
+controllers:
+    resource: ../src/Controller/
+    type: attribute

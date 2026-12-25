@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block conteudo %}
+    <h1>Voos</h1>
+
+    <form class="busca" method="get" action="{{ path('voo_lista') }}" role="search">
+        <label for="busca">Número, origem ou destino</label>
+        <input id="busca" type="search" name="busca" value="{{ busca }}">
+        <button>Buscar</button>
+    </form>
+
+    <div class="rolagem">
+        <table>
+            <thead>
+                <tr><th>Voo</th><th>Origem</th><th>Destino</th><th>Partida</th><th>Situação</th></tr>
+            </thead>
+            <tbody>
+                {% for voo in voos %}
+                    <tr>
+                        <td><a href="{{ path('voo_ver', {id: voo.id}) }}">{{ voo.numero }}</a></td>
+                        <td>{{ voo.origem }}</td>
+                        <td>{{ voo.destino }}</td>
+                        <td>{{ voo.partida|date('d/m/Y H:i') }}</td>
+                        <td>{{ include('voo/_situacao.html.twig') }}</td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="5">Nenhum voo encontrado.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if paginas > 1 %}
+        <nav class="paginas" aria-label="Páginas">
+            {% for numero in 1..paginas %}
+                <a href="{{ path('voo_lista', {busca: busca, pagina: numero}) }}"{% if numero == pagina %} aria-current="page"{% endif %}>{{ numero }}</a>
+            {% endfor %}
+        </nav>
+    {% endif %}
+{% endblock %}
