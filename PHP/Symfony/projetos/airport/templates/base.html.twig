@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}Voos{% endblock %} · Airport</title>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+</head>
+<body>
+    <header class="topo">
+        <a class="marca" href="{{ path('voo_lista') }}">Airport</a>
+        <nav>
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('voo_novo') }}">Novo voo</a>
+            {% endif %}
+            {% if app.user %}
+                <span>{{ app.user.userIdentifier }}</span>
+                <a href="{{ path('logout') }}">Sair</a>
+            {% else %}
+                <a href="{{ path('login') }}">Entrar</a>
+            {% endif %}
+        </nav>
+    </header>
+    <main>
+        {% for mensagem in app.flashes('sucesso') %}
+            <p class="aviso" role="status">{{ mensagem }}</p>
+        {% endfor %}
+        {% block conteudo %}{% endblock %}
+    </main>
+</body>
+</html>
