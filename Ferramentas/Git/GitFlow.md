@@ -69,6 +69,19 @@ git branch -d release/1.1.0
 git push origin master develop 1.1.0
 ```
 
+### A tag sai sozinha (CD)
+
+Neste repositório o fim da release é automático, pelo [release.yml](../../.github/workflows/release.yml):
+
+1. Abro um Pull Request de `release/1.2.0` para a `master`
+2. Faço o merge
+3. O GitHub Actions testa o commit que entrou na `master`, cria a tag `1.2.0`, publica a release com as notas e apaga a branch
+
+O número vem do **nome da branch**, e se algum teste falhar nada é publicado  
+Também dá pra rodar na mão, em *Actions → Release → Run workflow*, informando a versão
+
+Falta só trazer a tag de volta para a `develop`, com um Pull Request
+
 ### Com a extensão git-flow
 
 Os mesmos passos, em menos comandos:
