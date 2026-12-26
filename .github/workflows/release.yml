@@ -1,0 +1,101 @@
+name: Release
+
+on:
+  # Merge de release/x.y.z ou hotfix/x.y.z na master publica a versão
+  pull_request:
+    types: [closed]
+    branches: [master]
+  # Para publicar na mão o que já está na master
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: Versão, no formato 1.2.3
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  preparar:
+    name: Versão
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.merged &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       (startsWith(github.event.pull_request.head.ref, 'release/') ||
+        startsWith(github.event.pull_request.head.ref, 'hotfix/')))
+    runs-on: ubuntu-latest
+    outputs:
+      versao: ${{ steps.dados.outputs.versao }}
+      commit: ${{ steps.dados.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+      - id: dados
+        env:
+          # Por variável de ambiente, porque nome de branch é texto de fora e não pode virar comando
+          ORIGEM: ${{ inputs.versao || github.event.pull_request.head.ref }}
+          COMMIT_DO_MERGE: ${{ github.event.pull_request.merge_commit_sha }}
+        run: |
+          versao="${ORIGEM##*/}"
+          if [[ ! "$versao" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Versão inválida, use o formato 1.2.3"
+            exit 1
+          fi
+          if git rev-parse -q --verify "refs/tags/$versao" > /dev/null; then
+            echo "::error::A tag $versao já existe"
+            exit 1
+          fi
+          commit="${COMMIT_DO_MERGE:-$(git rev-parse HEAD)}"
+          echo "versao=$versao" >> "$GITHUB_OUTPUT"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+
+  verificar:
+    name: CI
+    needs: preparar
+    uses: ./.github/workflows/ci.yml
+    with:
+      ref: ${{ needs.preparar.outputs.commit }}
+
+  publicar:
+    name: Tag e release
+    needs: [preparar, verificar]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSAO: ${{ needs.preparar.outputs.versao }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.preparar.outputs.commit }}
+          fetch-depth: 0
+      - name: Criar a tag
+        run: |
+          git config user.name BAD-WOLF
+          git config user.email matheusviaira160@gmail.com
+          git tag -a "$VERSAO" -m "Versão $VERSAO"
+          git push origin "refs/tags/$VERSAO"
+      - name: Publicar a release
+        run: gh release create "$VERSAO" --verify-tag --title "$VERSAO" --generate-notes
+      - name: Apagar a branch já publicada
+        run: |
+          for branch in "release/$VERSAO" "hotfix/$VERSAO"; do
+            if ! git rev-parse -q --verify "refs/remotes/origin/$branch" > /dev/null; then
+              continue
+            fi
+            # Só apaga se tudo dela está na versão publicada
+            if git merge-base --is-ancestor "origin/$branch" "$VERSAO"; then
+              git push origin --delete "$branch"
+            else
+              echo "::warning::$branch tem commits fora da $VERSAO e foi mantida"
+            fi
+          done
